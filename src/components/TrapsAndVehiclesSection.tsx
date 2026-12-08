@@ -25,10 +25,7 @@ export const TrapsAndVehiclesSection: React.FC = () => {
     });
   }, [vehicleCat, searchQuery]);
 
-  const displayedVehicles =
-    searchQuery.trim().length > 0 || vehicleCat !== 'all'
-      ? filteredVehicles
-      : filteredVehicles.slice(0, 12);
+  const displayedVehicles = filteredVehicles.slice(0, 9);
 
   return (
     <section id="vehicles">
@@ -126,11 +123,11 @@ export const TrapsAndVehiclesSection: React.FC = () => {
                   ))}
                 </div>
 
-                {vehicleCat === 'all' && searchQuery.trim() === '' && (
+                {filteredVehicles.length > 9 && (
                   <div style={{ marginTop: 26, textAlign: 'center' }}>
                     <CtaLink className="cta">
                       ሁሉንም {WEALTH_VEHICLES.length} የሀብት መንገዶችን አሳይ{' '}
-                      <em>{WEALTH_VEHICLES.length - 12} ተጨማሪ</em>{' '}
+                      <em>{WEALTH_VEHICLES.length - 9} ተጨማሪ</em>{' '}
                       <span className="ar" aria-hidden="true">▼</span>
                     </CtaLink>
                   </div>
