@@ -6,10 +6,80 @@ import {
 } from '../data/ebookData';
 import { CtaLink } from './CtaLink';
 
+const CATEGORY_THEME: Record<
+  'digital' | 'knowledge' | 'commerce' | 'remote' | 'investing',
+  { gradient: string; accent: string; shadow: string; defaultIcon: string; defaultEdge: string }
+> = {
+  digital: {
+    gradient: 'linear-gradient(135deg, #ffd34d, #ff9d0a)',
+    accent: '#ffd34d',
+    shadow: 'rgba(255, 180, 40, 0.35)',
+    defaultIcon: '⚡',
+    defaultEdge: '0 ካፒታል · በክህሎት ላይ የተመሠረተ ፈጣን ገቢ',
+  },
+  knowledge: {
+    gradient: 'linear-gradient(135deg, #00e5ff, #6b7cff)',
+    accent: '#00e5ff',
+    shadow: 'rgba(0, 229, 255, 0.32)',
+    defaultIcon: '📚',
+    defaultEdge: 'አንድ ጊዜ ተሠርቶ · ለሺዎች ደጋግሞ የሚሸጥ',
+  },
+  commerce: {
+    gradient: 'linear-gradient(135deg, #f472b6, #a855f7)',
+    accent: '#f472b6',
+    shadow: 'rgba(236, 72, 153, 0.32)',
+    defaultIcon: '🛍️',
+    defaultEdge: 'ተደጋጋሚ የገበያ ፍላጎት · በብራንድ የሚያድግ ገቢ',
+  },
+  remote: {
+    gradient: 'linear-gradient(135deg, #2ee6a8, #00e5ff)',
+    accent: '#2ee6a8',
+    shadow: 'rgba(46, 230, 168, 0.32)',
+    defaultIcon: '🌍',
+    defaultEdge: 'ያለ ሱቅ ኪራይ · ዓለም አቀፍ ወይም ቀጥታ አገልግሎት',
+  },
+  investing: {
+    gradient: 'linear-gradient(135deg, #ffd34d, #7c6bff)',
+    accent: '#c4b5fd',
+    shadow: 'rgba(124, 107, 255, 0.35)',
+    defaultIcon: '💎',
+    defaultEdge: 'ዘላቂ ሀብት (Asset) · የረጅም ጊዜ Compounding',
+  },
+};
+
+const VEHICLE_META: Record<string, { icon: string; edge: string }> = {
+  W1: { icon: '🤖', edge: 'ያለ ከፍተኛ ካፒታል · ለንግዶች የጊዜ ቁጠባና B2B ክፍያ' },
+  W2: { icon: '✍️', edge: 'በሽያጭ ጽሑፍ ብቻ · የሽያጭ መጨመርና ኮሚሽን ዕድል' },
+  W3: { icon: '🎬', edge: 'ከፍተኛ የማኅበራዊ ሚዲያ ፍላጎት · ወርሃዊ ኮንትራት' },
+  W4: { icon: '🌐', edge: 'ፈጣን ርክክብ · በፕሮጀክትና በጥገና ተከታታይ ገቢ' },
+  W5: { icon: '📣', edge: 'ለድርጅቶች ቀጥታ ሽያጭ · ከውጤት ጋር የሚያድግ ኮሚሽን' },
+  W6: { icon: '🎨', edge: 'ለአዳዲስ ንግዶች የማያቋርጥ ፍላጎት · የብራንድ ጥቅል' },
+  W7: { icon: '🤝', edge: '0 ካፒታል · ከትላልቅ B2B ሽያጮች ከፍተኛ ኮሚሽን' },
+  W8: { icon: '📊', edge: 'ለነጋዴዎች ወሳኝ ቁጥጥር · የሲስተምና የማማከር ክፍያ' },
+  W9: { icon: '📈', edge: 'በመረጃ የተደገፈ ትርፍ · ከፍተኛ ዋጋ ያለው BI አገልግሎት' },
+};
+
 export const TrapsAndVehiclesSection: React.FC = () => {
   const [sectionTab, setSectionTab] = useState<'vehicles' | 'traps'>('vehicles');
   const [vehicleCat, setVehicleCat] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+
+  const handleCardMove = (e: React.PointerEvent<HTMLElement>) => {
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', `${px * 100}%`);
+    el.style.setProperty('--my', `${py * 100}%`);
+    el.style.setProperty('--ry', `${((px - 0.5) * 9).toFixed(2)}deg`);
+    el.style.setProperty('--rx', `${((0.5 - py) * 9).toFixed(2)}deg`);
+  };
+
+  const handleCardLeave = (e: React.PointerEvent<HTMLElement>) => {
+    const el = e.currentTarget;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+  };
 
   const filteredVehicles = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -63,6 +133,13 @@ export const TrapsAndVehiclesSection: React.FC = () => {
 
         {sectionTab === 'vehicles' && (
           <div>
+            <div className="vehicle-rule-bar">
+              <b>🎯 የምዕራፍ 11 ወርቃማ መርህ፦</b>
+              <span>
+                50ውን መንገድ በአንድ ጊዜ አትሞክር — አንዱን ብቻ መርጠህ ለ180 ቀናት (6 ወር) ጥልቅ ትኩረት ስጠው!
+              </span>
+            </div>
+
             <div className="vehicles-toolbar">
               <div className="tabs" style={{ marginBottom: 0 }}>
                 {WEALTH_VEHICLE_CATEGORIES.map((cat) => (
@@ -98,33 +175,55 @@ export const TrapsAndVehiclesSection: React.FC = () => {
             ) : (
               <>
                 <div className="vehicles-grid">
-                  {displayedVehicles.map((v) => (
-                    <div key={v.id} className="card vehicle-card tilt">
-                      <div
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          gap: 8,
-                        }}
+                  {displayedVehicles.map((v, idx) => {
+                    const theme = CATEGORY_THEME[v.category];
+                    const meta = VEHICLE_META[v.id];
+                    const icon = meta?.icon ?? theme.defaultIcon;
+                    const edge = meta?.edge ?? theme.defaultEdge;
+
+                    return (
+                      <article
+                        key={`${v.id}-${vehicleCat}-${searchQuery}`}
+                        className="vehicle-card tilt"
+                        style={
+                          {
+                            '--j': idx,
+                            '--vg': theme.gradient,
+                            '--va': theme.accent,
+                            '--vs': theme.shadow,
+                          } as React.CSSProperties
+                        }
+                        onPointerMove={handleCardMove}
+                        onPointerLeave={handleCardLeave}
                       >
-                        <span className="vehicle-id">{v.id}</span>
-                        <small style={{ fontSize: '0.7rem', color: 'var(--cy)', fontWeight: 700 }}>
-                          {v.categoryLabel}
-                        </small>
-                      </div>
-                      <b style={{ fontSize: '0.92rem', lineHeight: 1.35, color: 'var(--tx)' }}>
-                        {v.title}
-                      </b>
-                      <p style={{ fontSize: '0.79rem', margin: 0, lineHeight: 1.55 }}>
-                        {v.executionPath}
-                      </p>
-                    </div>
-                  ))}
+                        <span className="vehicle-wm" aria-hidden="true">
+                          {v.id}
+                        </span>
+
+                        <div className="vehicle-head">
+                          <div className="vehicle-id-wrap">
+                            <span className="vehicle-ic" aria-hidden="true">
+                              {icon}
+                            </span>
+                            <span className="vehicle-id">{v.id}</span>
+                          </div>
+                          <small className="vehicle-cat">· {v.categoryLabel}</small>
+                        </div>
+
+                        <b className="vehicle-title">{v.title}</b>
+                        <p className="vehicle-desc">{v.executionPath}</p>
+
+                        <div className="vehicle-edge">
+                          <span aria-hidden="true">✦</span>
+                          <span>{edge}</span>
+                        </div>
+                      </article>
+                    );
+                  })}
                 </div>
 
                 {filteredVehicles.length > 9 && (
-                  <div style={{ marginTop: 26, textAlign: 'center' }}>
+                  <div style={{ marginTop: 28, textAlign: 'center' }}>
                     <CtaLink className="cta">
                       ሁሉንም {WEALTH_VEHICLES.length} የሀብት መንገዶችን አሳይ{' '}
                       <em>{WEALTH_VEHICLES.length - 9} ተጨማሪ</em>{' '}
@@ -139,24 +238,40 @@ export const TrapsAndVehiclesSection: React.FC = () => {
 
         {sectionTab === 'traps' && (
           <div className="traps-grid">
-            {POVERTY_TRAPS.map((item) => (
-              <div key={item.num} className="card trap-card tilt">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+            {POVERTY_TRAPS.map((item, idx) => (
+              <article
+                key={item.num}
+                className="trap-card tilt"
+                style={{ '--j': idx } as React.CSSProperties}
+                onPointerMove={handleCardMove}
+                onPointerLeave={handleCardLeave}
+              >
+                <span className="trap-wm" aria-hidden="true">
+                  {item.num}
+                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
                   <span className="trap-num">{item.num}</span>
-                  <small style={{ fontSize: '0.7rem', fontWeight: 800, color: '#ff8a99', letterSpacing: '0.1em' }}>
-                    POVERTY TRAP
+                  <small
+                    style={{
+                      fontSize: '0.72rem',
+                      fontWeight: 800,
+                      color: '#ff8a99',
+                      letterSpacing: '0.1em',
+                    }}
+                  >
+                    ⚠️ POVERTY TRAP
                   </small>
                 </div>
-                <p style={{ fontSize: '0.84rem', color: 'var(--tx)', fontWeight: 600, marginBottom: 8 }}>
+                <p style={{ fontSize: '0.86rem', color: 'var(--tx)', fontWeight: 700, marginBottom: 10, lineHeight: 1.5 }}>
                   {item.trap}
                 </p>
                 <div className="antidote-box">
-                  <strong style={{ color: '#2ee6a8', display: 'block', fontSize: '0.72rem', marginBottom: 2 }}>
-                    ✓ ሳይንሳዊ መዳኛ መፍትሔ (Antidote):
+                  <strong style={{ color: '#2ee6a8', display: 'block', fontSize: '0.73rem', marginBottom: 4 }}>
+                    🛡️ ሳይንሳዊ መዳኛ መፍትሔ (Antidote):
                   </strong>
                   {item.antidote}
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         )}

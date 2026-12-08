@@ -18,6 +18,8 @@ export interface MindComparisonRow {
   dimension: string;
   conscious: string;
   subconscious: string;
+  icon?: string;
+  metricBadge?: string;
 }
 
 export interface ParadigmShiftRow {
@@ -306,31 +308,43 @@ export const MIND_SCIENCE_COMPARISON: MindComparisonRow[] = [
     dimension: '1. የኃይል ድርሻ (Power Share)',
     conscious: 'የዕለት ተዕለት ባህሪያችንን 5% ብቻ ይቆጣጠራል።',
     subconscious: 'የሕይወታችንን ውሳኔ፣ ልማድና ውጤት 95% ይቆጣጠራል!',
+    icon: '⚡',
+    metricBadge: '5% vs 95%',
   },
   {
     dimension: '2. ዋና ተግባር (Core Function)',
     conscious: 'ማሰብ፣ መመርመር፣ ማቀድ፣ መምረጥ እና ሀሳብ ማመንጨት።',
     subconscious: 'የተቀበለውን ፕሮግራም (ፓራዳይም) ያለማቋረጥ በተግባር መፈጸም።',
+    icon: '⚙️',
+    metricBadge: 'ዘር ዘሪ vs ለም መሬት',
   },
   {
     dimension: '3. የመምረጥ ችሎታ (Rejection Power)',
     conscious: 'ሀሳብን «እቀበላለሁ» ወይም «አልቀበልም» የማለት ነፃ ፈቃድ አለው።',
     subconscious: 'መቃወም አይችልም! የገባለትን ሀሳብ ሁሉ እንደ ፍጹም እውነት ይቀበላል።',
+    icon: '🛡️',
+    metricBadge: 'Filter vs Full Accept',
   },
   {
     dimension: '4. ፓራዳይም የት ይኖራል?',
     conscious: 'ፓራዳይም እዚህ አይቀመጥም፤ ንቁ አዕምሮ አዲስ እውቀት ብቻ ይማራል።',
     subconscious: 'ፓራዳይም የሚቀመጠውና የሚኖረው በድብቁ አዕምሮ ውስጥ ነው!',
+    icon: '🧬',
+    metricBadge: 'Deep Root Shift',
   },
   {
     dimension: '5. የመሥሪያ ፍጥነት (Processing Speed)',
     conscious: 'በሰከንድ ወደ 40–50 መረጃዎችን ብቻ ያስተናግዳል (ዘገምተኛ)።',
     subconscious: 'በሰከንድ ከ40 ሚሊዮን በላይ መረጃዎችን ያስተናግዳል (እጅግ ፈጣን)።',
+    icon: '🚀',
+    metricBadge: '40–50 vs 40M+/sec',
   },
   {
     dimension: '6. የሚነቃቃበት ቋንቋ (Language)',
     conscious: 'በቃላት፣ በሎጂክ፣ በንባብ እና በሒሳባዊ ስሌት ይሠራል።',
     subconscious: 'በምስል (Visualization)፣ በስሜት (Emotion) እና በተደጋጋሚነት (Repetition) ይሠራል።',
+    icon: '🎨',
+    metricBadge: 'Alpha/Theta Key',
   },
 ];
 

@@ -10,6 +10,23 @@ import {
 export const OverviewAndMindSection: React.FC = () => {
   const [mindTab, setMindTab] = useState<'mind' | 'paradigm' | 'repetition'>('mind');
 
+  const handleCardMove = (e: React.PointerEvent<HTMLElement>) => {
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', `${px * 100}%`);
+    el.style.setProperty('--my', `${py * 100}%`);
+    el.style.setProperty('--ry', `${((px - 0.5) * 8).toFixed(2)}deg`);
+    el.style.setProperty('--rx', `${((0.5 - py) * 8).toFixed(2)}deg`);
+  };
+
+  const handleCardLeave = (e: React.PointerEvent<HTMLElement>) => {
+    const el = e.currentTarget;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+  };
+
   return (
     <>
       {/* 04 & 05: Verifiable Book Stats + Core Philosophy Axiom */}
@@ -81,9 +98,12 @@ export const OverviewAndMindSection: React.FC = () => {
           </p>
 
           <div className="mind-grid">
-            <div className="card mind-meter-card tilt">
+            <div
+              className="card mind-meter-card tilt"
+              style={{ '--mg': 'var(--gD)' } as React.CSSProperties}
+            >
               <span className="chipn">⚡ THE POWER SPLIT · የአዕምሮ ኃይል ድርሻ</span>
-              <h3 style={{ fontSize: '1.15rem', marginBottom: 8 }}>
+              <h3 style={{ fontSize: '1.18rem', marginBottom: 8 }}>
                 ድብቁን አዕምሮ ሳይቀይሩ ሕይወት አይቀየርም
               </h3>
               <p style={{ fontSize: '0.84rem', marginBottom: 14 }}>
@@ -95,7 +115,7 @@ export const OverviewAndMindSection: React.FC = () => {
                 <div className="mind-bar-row">
                   <div className="mind-bar-top">
                     <span>🧠 ንቁ አዕምሮ (Conscious · Beta State)</span>
-                    <b className="am">5% ኃይል</b>
+                    <b className="am">5% ኃይል · 40–50/sec</b>
                   </div>
                   <div className="mind-bar-track">
                     <div
@@ -105,39 +125,49 @@ export const OverviewAndMindSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mind-bar-row">
+                <div className="mind-bar-row" style={{ borderColor: 'rgba(46, 230, 168, 0.34)' }}>
                   <div className="mind-bar-top">
                     <span>🌌 ድብቁ አዕምሮ (Subconscious · Alpha/Theta)</span>
-                    <b style={{ color: '#2ee6a8' }}>95% ኃይል</b>
+                    <b style={{ color: '#2ee6a8' }}>95% ኃይል · 40M+/sec</b>
                   </div>
                   <div className="mind-bar-track">
                     <div
-                      className="mind-bar-fill"
-                      style={{ width: '95%', background: 'var(--gD)' }}
+                      className="mind-bar-fill glow-bar"
+                      style={{ width: '95%' }}
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="card mind-meter-card tilt">
-              <span className="chipn" style={{ color: 'var(--a1)', borderColor: 'rgba(255,200,61,.4)', background: 'rgba(255,200,61,.08)' }}>
+            <div
+              className="card mind-meter-card super tilt"
+              style={{ '--mg': 'var(--gA)', '--dl': '1.2s' } as React.CSSProperties}
+            >
+              <span
+                className="chipn"
+                style={{
+                  color: 'var(--a1)',
+                  borderColor: 'rgba(255,200,61,.4)',
+                  background: 'rgba(255,200,61,.08)',
+                }}
+              >
                 ✨ SUPERCONSCIOUS CONNECTION
               </span>
-              <h3 style={{ fontSize: '1.15rem', marginBottom: 8 }}>
+              <h3 style={{ fontSize: '1.18rem', marginBottom: 8 }}>
                 ታላቁ ሁለንተናዊ አዕምሮ (Universal Thinking Substance)
               </h3>
               <p style={{ fontSize: '0.84rem' }}>
                 በዋላስ ዲ. ዋትልስ «ቅርጽ አልባ የማሰብ ችሎታ ያለው ንጥረ ነገር» የተባለው፤ ከድብቁ አዕምሯችን ጋር
                 በመገናኘት አዳዲስ የፈጠራ ሀሳቦችን (Inspiration) እና የሀብት ዕድሎችን የሚልክልን ታላቅ ምንጭ ነው።
               </p>
-              <div className="fm" style={{ marginTop: 8 }}>
+              <div className="fm" style={{ marginTop: 12 }}>
                 ግልጽ የአሁን-ጊዜ ዓረፍተ ነገር + ስሜት + ድግግሞሽ = Subconscious Shift
               </div>
             </div>
           </div>
 
-          <div className="tabs" role="tablist" style={{ marginTop: 24 }}>
+          <div className="tabs" role="tablist" style={{ marginTop: 26 }}>
             <button
               type="button"
               role="tab"
@@ -168,59 +198,117 @@ export const OverviewAndMindSection: React.FC = () => {
           </div>
 
           {mindTab === 'mind' && (
-            <div className="card" style={{ padding: 20 }}>
-              <div className="mind-table">
-                <div className="mind-row head">
-                  <span>መለኪያ (Dimension)</span>
-                  <span>ንቁ አዕምሮ (Conscious 5%)</span>
-                  <span>ድብቁ አዕምሮ (Subconscious 95%)</span>
-                </div>
-                {MIND_SCIENCE_COMPARISON.map((row) => (
-                  <div key={row.dimension} className="mind-row">
-                    <strong style={{ color: 'var(--a1)' }}>{row.dimension}</strong>
-                    <span style={{ color: 'var(--mu)' }}>{row.conscious}</span>
-                    <span style={{ color: 'var(--tx)', fontWeight: 600 }}>{row.subconscious}</span>
-                  </div>
+            <div className="card mind-panel-shell">
+              <div className="mind-legend">
+                <span style={{ color: '#9ba5d8' }}>🧠 ንቁ አዕምሮ (Conscious · 5% ኃይል)</span>
+                <span className="mind-legend-vs">VS</span>
+                <span style={{ color: '#2ee6a8' }}>🌌 ድብቁ አዕምሮ (Subconscious · 95% ኃይል)</span>
+              </div>
+
+              <div className="mind-compare-grid">
+                {MIND_SCIENCE_COMPARISON.map((row, idx) => (
+                  <article
+                    key={row.dimension}
+                    className="mind-card-row tilt"
+                    style={{ '--j': idx } as React.CSSProperties}
+                    onPointerMove={handleCardMove}
+                    onPointerLeave={handleCardLeave}
+                  >
+                    <span className="mind-card-wm" aria-hidden="true">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+
+                    <div className="mind-card-top">
+                      <div className="mind-card-title">
+                        <span className="mind-card-ic" aria-hidden="true">
+                          {row.icon ?? '⚡'}
+                        </span>
+                        <strong>{row.dimension}</strong>
+                      </div>
+                      {row.metricBadge && (
+                        <span className="mind-metric-tag">{row.metricBadge}</span>
+                      )}
+                    </div>
+
+                    <div className="mind-card-sides">
+                      <div className="mind-side conscious">
+                        <small>ንቁ አዕምሮ (5%)</small>
+                        <p>{row.conscious}</p>
+                      </div>
+                      <span className="mind-bridge" aria-hidden="true">⇄</span>
+                      <div className="mind-side subconscious">
+                        <small>ድብቁ አዕምሮ (95%)</small>
+                        <p>{row.subconscious}</p>
+                      </div>
+                    </div>
+                  </article>
                 ))}
+              </div>
+
+              <div className="mind-takeaway">
+                <span aria-hidden="true" style={{ fontSize: '1.25rem' }}>💡</span>
+                <span>
+                  ዋናው ሚስጥር፦ ንቁ አዕምሮ በንባብና በሎጂክ ይማራል፤ ድብቁ አዕምሮ ግን መቃወም ስለማይችል
+                  በምስል፣ በስሜትና በድግግሞሽ የምትዘራውን ሁሉ ወደ 95% የሕይወት ውጤት ይቀይረዋል።
+                </span>
               </div>
             </div>
           )}
 
           {mindTab === 'paradigm' && (
-            <div className="card" style={{ padding: 20 }}>
-              <div className="mind-table">
-                <div className="mind-row head" style={{ gridTemplateColumns: '1fr 1fr' }}>
-                  <span style={{ color: '#ff8a99' }}>✕ የድህነትና ውስንነት ፓራዳይም</span>
-                  <span style={{ color: '#2ee6a8' }}>✓ የሀብታምነት ሳይንስ ፓራዳይም ሺፍት</span>
-                </div>
+            <div className="card mind-panel-shell">
+              <div className="paradigm-list">
                 {PARADIGM_SHIFTS.map((item, idx) => (
-                  <div
+                  <article
                     key={idx}
-                    className="mind-row"
-                    style={{ gridTemplateColumns: '1fr 1fr' }}
+                    className="paradigm-card tilt"
+                    style={{ '--j': idx } as React.CSSProperties}
+                    onPointerMove={handleCardMove}
+                    onPointerLeave={handleCardLeave}
                   >
-                    <span style={{ color: '#ffb3bd' }}>{item.oldParadigm}</span>
-                    <span style={{ color: '#c4f7e6', fontWeight: 600 }}>{item.newParadigm}</span>
-                  </div>
+                    <div className="paradigm-old">
+                      <small>✕ አሮጌ የውስንነት ፕሮግራም</small>
+                      {item.oldParadigm}
+                    </div>
+                    <span className="paradigm-arrow">SHIFT ➜</span>
+                    <div className="paradigm-new">
+                      <small>✓ የሀብታምነት ሳይንስ ፓራዳይም</small>
+                      {item.newParadigm}
+                    </div>
+                  </article>
                 ))}
               </div>
             </div>
           )}
 
           {mindTab === 'repetition' && (
-            <div className="card" style={{ padding: 20 }}>
+            <div className="card mind-panel-shell">
               <div className="rep-steps">
-                {REPETITION_STEPS.map((st) => (
-                  <div key={st.step} className="rep-card">
+                {REPETITION_STEPS.map((st, idx) => (
+                  <article
+                    key={st.step}
+                    className="rep-card tilt"
+                    style={{ '--j': idx } as React.CSSProperties}
+                    onPointerMove={handleCardMove}
+                    onPointerLeave={handleCardLeave}
+                  >
                     <span className="rn">{st.step}</span>
-                    <b style={{ display: 'block', fontSize: '0.9rem', marginBottom: 4 }}>
+                    <b style={{ display: 'block', fontSize: '0.94rem', marginBottom: 4 }}>
                       {st.titleAm}
                     </b>
-                    <small style={{ display: 'block', color: 'var(--cy)', fontSize: '0.72rem', fontWeight: 700, marginBottom: 8 }}>
+                    <small
+                      style={{
+                        display: 'block',
+                        color: 'var(--cy)',
+                        fontSize: '0.73rem',
+                        fontWeight: 700,
+                        marginBottom: 8,
+                      }}
+                    >
                       {st.titleEn}
                     </small>
-                    <p style={{ fontSize: '0.78rem', margin: 0 }}>{st.detail}</p>
-                  </div>
+                    <p style={{ fontSize: '0.8rem', margin: 0, lineHeight: 1.55 }}>{st.detail}</p>
+                  </article>
                 ))}
               </div>
             </div>
