@@ -21,6 +21,20 @@ export const ChaptersAndPillarsSection: React.FC = () => {
     }
   };
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const span = document.createElement('span');
+    const size = Math.max(rect.width, rect.height) * 1.6;
+    span.className = 'rip';
+    span.style.width = `${size}px`;
+    span.style.height = `${size}px`;
+    span.style.left = `${e.clientX - rect.left - size / 2}px`;
+    span.style.top = `${e.clientY - rect.top - size / 2}px`;
+    el.appendChild(span);
+    window.setTimeout(() => span.remove(), 700);
+  };
+
   return (
     <section id="chapters">
       <div className="w psec">
@@ -141,16 +155,25 @@ export const ChaptersAndPillarsSection: React.FC = () => {
             ))}
           </div>
 
-          <div style={{ marginTop: 22, textAlign: 'center' }}>
+          <div style={{ marginTop: 28, textAlign: 'center' }}>
             <button
               type="button"
-              className="tab"
+              className="cta"
               aria-expanded={showFullIndex}
+              onPointerDown={handlePointerDown}
               onClick={() => setShowFullIndex((prev) => !prev)}
             >
-              {showFullIndex
-                ? '▲ ሙሉ የምዕራፎችን ማውጫ (Ch. 0–18) ደብቅ'
-                : '▼ ሙሉ የምዕራፎችን ማውጫ (Ch. 0–18) ክፈት'}
+              {showFullIndex ? (
+                <>
+                  ሙሉ የምዕራፎችን ማውጫ ደብቅ <em>Ch. 0–18</em>{' '}
+                  <span className="ar" aria-hidden="true">▲</span>
+                </>
+              ) : (
+                <>
+                  ሙሉ የምዕራፎችን ማውጫ ክፈት <em>Ch. 0–18</em>{' '}
+                  <span className="ar" aria-hidden="true">▼</span>
+                </>
+              )}
             </button>
           </div>
 

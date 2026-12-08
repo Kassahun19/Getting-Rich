@@ -4,12 +4,12 @@ import {
   WEALTH_VEHICLES,
   WEALTH_VEHICLE_CATEGORIES,
 } from '../data/ebookData';
+import { CtaLink } from './CtaLink';
 
 export const TrapsAndVehiclesSection: React.FC = () => {
   const [sectionTab, setSectionTab] = useState<'vehicles' | 'traps'>('vehicles');
   const [vehicleCat, setVehicleCat] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [showAllVehicles, setShowAllVehicles] = useState(false);
 
   const filteredVehicles = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -26,7 +26,7 @@ export const TrapsAndVehiclesSection: React.FC = () => {
   }, [vehicleCat, searchQuery]);
 
   const displayedVehicles =
-    showAllVehicles || searchQuery.trim().length > 0 || vehicleCat !== 'all'
+    searchQuery.trim().length > 0 || vehicleCat !== 'all'
       ? filteredVehicles
       : filteredVehicles.slice(0, 12);
 
@@ -127,16 +127,12 @@ export const TrapsAndVehiclesSection: React.FC = () => {
                 </div>
 
                 {vehicleCat === 'all' && searchQuery.trim() === '' && (
-                  <div style={{ marginTop: 20, textAlign: 'center' }}>
-                    <button
-                      type="button"
-                      className="tab"
-                      onClick={() => setShowAllVehicles((prev) => !prev)}
-                    >
-                      {showAllVehicles
-                        ? '▲ 12ቱን ብቻ አሳይ'
-                        : `▼ ሁሉንም ${WEALTH_VEHICLES.length} የሀብት መንገዶችን አሳይ (${WEALTH_VEHICLES.length - 12} ተጨማሪ)`}
-                    </button>
+                  <div style={{ marginTop: 26, textAlign: 'center' }}>
+                    <CtaLink className="cta">
+                      ሁሉንም {WEALTH_VEHICLES.length} የሀብት መንገዶችን አሳይ{' '}
+                      <em>{WEALTH_VEHICLES.length - 12} ተጨማሪ</em>{' '}
+                      <span className="ar" aria-hidden="true">▼</span>
+                    </CtaLink>
                   </div>
                 )}
               </>
