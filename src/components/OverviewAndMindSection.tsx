@@ -245,12 +245,32 @@ export const OverviewAndMindSection: React.FC = () => {
                 ))}
               </div>
 
-              <div className="mind-takeaway">
-                <span aria-hidden="true" style={{ fontSize: '1.25rem' }}>💡</span>
-                <span>
-                  ዋናው ሚስጥር፦ ንቁ አዕምሮ በንባብና በሎጂክ ይማራል፤ ድብቁ አዕምሮ ግን መቃወም ስለማይችል
-                  በምስል፣ በስሜትና በድግግሞሽ የምትዘራውን ሁሉ ወደ 95% የሕይወት ውጤት ይቀይረዋል።
-                </span>
+              <div
+                className="mind-takeaway tilt"
+                onPointerMove={handleCardMove}
+                onPointerLeave={handleCardLeave}
+              >
+                <div className="mind-takeaway-inner">
+                  <div className="takeaway-orb" aria-hidden="true">
+                    💡
+                  </div>
+                  <div className="takeaway-body">
+                    <span className="takeaway-kicker">
+                      ⚡ THE CORE SECRET · ዋናው ሚስጥር (ምዕራፍ 0)
+                    </span>
+                    <p className="takeaway-text">
+                      ንቁ አዕምሮ በንባብና በሎጂክ ይማራል፤ ድብቁ አዕምሮ ግን መቃወም ስለማይችል{' '}
+                      <span className="takeaway-hl-gold">በምስል፣ በስሜትና በድግግሞሽ</span>{' '}
+                      የምትዘራውን ሁሉ ወደ{' '}
+                      <span className="takeaway-hl-emerald">95% የሕይወት ውጤት</span>{' '}
+                      ይቀይረዋል።
+                    </p>
+                  </div>
+                  <div className="takeaway-crest">
+                    <b>95%</b>
+                    <small>SUBCONSCIOUS LAW</small>
+                  </div>
+                </div>
               </div>
             </div>
           )}
