@@ -80,6 +80,23 @@ export const HeroSection: React.FC = () => {
     };
   }, []);
 
+  const handlePlaqueMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', `${px * 100}%`);
+    el.style.setProperty('--my', `${py * 100}%`);
+    el.style.setProperty('--ry', `${((px - 0.5) * 10).toFixed(2)}deg`);
+    el.style.setProperty('--rx', `${((0.5 - py) * 10).toFixed(2)}deg`);
+  };
+
+  const handlePlaqueLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+  };
+
   const renderTypoItems = (clsA: string, clsB: string, icon1: string, icon2: string) =>
     Array.from({ length: 8 }).map((_, idx) => (
       <React.Fragment key={idx}>
@@ -101,9 +118,22 @@ export const HeroSection: React.FC = () => {
 
         <div className="w hg">
           <div>
-            <div className="badge">
-              <b>{HERO_DATA.badgeTag}</b>
-              <span>{HERO_DATA.badgeText}</span>
+            <div
+              className="hero-title-plaque"
+              onPointerMove={handlePlaqueMove}
+              onPointerLeave={handlePlaqueLeave}
+            >
+              <div className="hero-title-plaque-inner">
+                <div className="plaque-emblem" aria-hidden="true">
+                  📖
+                </div>
+                <div className="plaque-copy">
+                  <div className="plaque-meta-row">
+                    <span className="plaque-pill">{HERO_DATA.badgeTag}</span>
+                  </div>
+                  <div className="plaque-main-title">{HERO_DATA.generalEbookTitle}</div>
+                </div>
+              </div>
             </div>
 
             <h1>

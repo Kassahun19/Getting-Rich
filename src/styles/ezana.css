@@ -537,6 +537,163 @@ header .w {
   align-items: center;
 }
 
+@keyframes plaqueHang {
+  0%, 100% {
+    translate: 0 0;
+    box-shadow: 0 22px 50px -16px rgba(255, 180, 30, 0.35), 0 12px 28px -12px rgba(124, 107, 255, 0.45);
+  }
+  50% {
+    translate: 0 -7px;
+    box-shadow: 0 32px 64px -14px rgba(255, 180, 30, 0.48), 0 18px 36px -10px rgba(0, 229, 255, 0.35);
+  }
+}
+
+.hero-title-plaque {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 22px;
+  border-radius: 20px;
+  padding: 2px;
+  overflow: hidden;
+  transform: perspective(850px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.22s ease, box-shadow 0.3s ease;
+  animation:
+    rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s backwards,
+    plaqueHang 5.8s ease-in-out 0.9s infinite;
+}
+
+.hero-title-plaque:hover {
+  animation-play-state: paused;
+}
+
+.hero-title-plaque::before {
+  content: "";
+  position: absolute;
+  inset: -140%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 42%,
+    #ffd34d 54%,
+    #2ee6a8 68%,
+    #00e5ff 80%,
+    #ec4899 92%,
+    transparent 100%
+  );
+  animation: spin 5s linear infinite;
+  pointer-events: none;
+}
+
+.hero-title-plaque-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 12px 18px 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background:
+    radial-gradient(240px circle at 10% 50%, rgba(255, 200, 61, 0.17), transparent 65%),
+    radial-gradient(260px circle at 92% 50%, rgba(0, 229, 255, 0.14), transparent 65%),
+    linear-gradient(155deg, rgba(16, 22, 62, 0.96), rgba(7, 10, 31, 0.98));
+}
+
+.hero-title-plaque-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -55%;
+  width: 36%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  transform: skewX(-22deg);
+  animation: shine 4s ease-in-out 0.8s infinite;
+  pointer-events: none;
+}
+
+.hero-title-plaque-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 211, 77, 0.16), transparent 60%);
+}
+
+.hero-title-plaque:hover .hero-title-plaque-inner::after {
+  opacity: 1;
+}
+
+.plaque-emblem {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  background: radial-gradient(circle at 30% 25%, #fff5c0, #ffd34d 50%, #f59e0b 100%);
+  box-shadow:
+    inset 0 -4px 8px rgba(160, 82, 0, 0.45),
+    0 10px 24px rgba(255, 175, 25, 0.45);
+  animation: orbBob 3.6s ease-in-out infinite;
+}
+
+.plaque-emblem::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 211, 77, 0.55);
+  animation: ringp 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.plaque-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.plaque-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.plaque-pill {
+  background: var(--gA);
+  color: #1c1200;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font: 800 0.68rem "Space Grotesk", sans-serif;
+  letter-spacing: 0.06em;
+  animation: glow3 2.4s ease-in-out infinite;
+}
+
+.plaque-kicker {
+  font: 800 0.68rem "Space Grotesk", sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--cy);
+}
+
+.plaque-main-title {
+  font-size: clamp(0.92rem, 1.45vw, 1.08rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  background: linear-gradient(90deg, #fff7d6, #ffd34d, #2ee6a8, #ffd34d, #fff7d6);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: mindShimmer 6s linear infinite;
+}
+
 .badge {
   position: relative;
   overflow: hidden;

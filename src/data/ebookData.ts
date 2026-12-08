@@ -151,7 +151,7 @@ export interface FaqItem {
 
 export const HERO_DATA = {
   badgeTag: '50+ PAGES',
-  badgeText: 'OFFICIAL MASTER EDITION · DELUXE ILLUSTRATED PLAYBOOK',
+  generalEbookTitle: 'የሀብታምነትና የስኬት ሳይንስ — Complete Wealth Master eBook',
   titleWords: [
     { text: 'የሀብታምነት', highlight: 'none' },
     { text: 'ሳይንስ፦', highlight: 'gA' },
