@@ -159,14 +159,64 @@ export const TrapsAndVehiclesSection: React.FC = () => {
                 ))}
               </div>
 
-              <input
-                type="search"
-                className="search-box"
-                placeholder="በአማርኛ ወይም English ፈልግ (ለምሳሌ AI, Freelancing)..."
-                aria-label="50 የሀብት መንገዶችን ፈልግ"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
+              <div
+                className="vehicle-search-shell"
+                onPointerMove={handleCardMove}
+                onPointerLeave={handleCardLeave}
+              >
+                <div className="vehicle-search-inner">
+                  <div className="search-input-row">
+                    <span className="search-orb" aria-hidden="true">
+                      🔍
+                    </span>
+                    <input
+                      type="search"
+                      className="search-box"
+                      placeholder="የሚፈልጉትን የሀብት መንገድ በአማርኛ ወይም English ይፈልጉ (ለምሳሌ፦ AI, Copywriting, Freelancing, SaaS)..."
+                      aria-label="50 የሀብት መንገዶችን ፈልግ"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                    {searchQuery.trim().length > 0 && (
+                      <button
+                        type="button"
+                        className="search-clear-btn"
+                        onClick={() => setSearchQuery('')}
+                      >
+                        ✕ አጽዳ
+                      </button>
+                    )}
+                    <span className="search-count-badge">
+                      ✨ {displayedVehicles.length} / {filteredVehicles.length} ቅድመ-ዕይታ
+                    </span>
+                  </div>
+
+                  <div className="search-hints">
+                    <span className="search-hints-label">⚡ ፈጣን ፍለጋ (Quick Pick)፦</span>
+                    {[
+                      { label: '🤖 AI', query: 'AI' },
+                      { label: '✍️ Copywriting', query: 'Copywriting' },
+                      { label: '🌐 Web', query: 'Web' },
+                      { label: '📚 eBooks', query: 'eBooks' },
+                      { label: '🌍 Freelancing', query: 'Freelancing' },
+                      { label: '💎 SaaS', query: 'SaaS' },
+                    ].map((hint) => {
+                      const isActive =
+                        searchQuery.trim().toLowerCase() === hint.query.toLowerCase();
+                      return (
+                        <button
+                          key={hint.query}
+                          type="button"
+                          className={`search-hint-btn${isActive ? ' active' : ''}`}
+                          onClick={() => setSearchQuery(isActive ? '' : hint.query)}
+                        >
+                          {hint.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
             </div>
 
             {filteredVehicles.length === 0 ? (

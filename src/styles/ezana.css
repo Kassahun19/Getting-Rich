@@ -3063,28 +3063,211 @@ h1 {
 }
 
 .vehicles-toolbar {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.vehicle-search-shell {
+  position: relative;
+  border-radius: 22px;
+  padding: 2px;
+  overflow: hidden;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.22s ease, box-shadow 0.3s ease;
+  box-shadow: 0 20px 48px -18px rgba(0, 229, 255, 0.28), 0 12px 26px -12px rgba(255, 200, 61, 0.2);
+  animation: cardHang 6.8s ease-in-out infinite;
+}
+
+.vehicle-search-shell:hover,
+.vehicle-search-shell:focus-within {
+  animation-play-state: paused;
+  box-shadow: 0 28px 60px -16px rgba(255, 200, 61, 0.38), 0 14px 32px -10px rgba(0, 229, 255, 0.32);
+}
+
+.vehicle-search-shell::before {
+  content: "";
+  position: absolute;
+  inset: -140%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 46%,
+    #00e5ff 58%,
+    #ffd34d 72%,
+    #2ee6a8 84%,
+    #7c6bff 94%,
+    transparent 100%
+  );
+  animation: spin 6s linear infinite;
+  pointer-events: none;
+}
+
+.vehicle-search-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 14px 18px;
+  display: grid;
+  gap: 11px;
+  background:
+    radial-gradient(280px circle at 6% 35%, rgba(0, 229, 255, 0.14), transparent 65%),
+    radial-gradient(300px circle at 94% 65%, rgba(255, 200, 61, 0.12), transparent 65%),
+    linear-gradient(155deg, rgba(13, 18, 52, 0.97), rgba(6, 9, 28, 0.98));
+}
+
+.vehicle-search-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -55%;
+  width: 34%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: skewX(-22deg);
+  animation: shine 5s ease-in-out 1s infinite;
+  pointer-events: none;
+}
+
+.vehicle-search-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 229, 255, 0.14), transparent 62%);
+}
+
+.vehicle-search-shell:hover .vehicle-search-inner::after {
+  opacity: 1;
+}
+
+.search-input-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 18px;
+  gap: 12px;
+}
+
+.search-orb {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  background: linear-gradient(135deg, #00e5ff, #6b7cff);
+  box-shadow:
+    inset 0 -3px 6px rgba(18, 25, 92, 0.4),
+    0 8px 20px rgba(0, 229, 255, 0.35);
+  animation: orbBob 3.8s ease-in-out infinite;
+}
+
+.vehicle-search-shell:focus-within .search-orb {
+  background: var(--gA);
+  box-shadow: 0 10px 24px rgba(255, 180, 30, 0.45);
 }
 
 .search-box {
-  font: 600 0.86rem "Space Grotesk", "Noto Sans Ethiopic", sans-serif;
+  flex: 1;
+  min-width: 0;
+  font: 600 0.92rem "Space Grotesk", "Noto Sans Ethiopic", sans-serif;
   color: var(--tx);
-  background: rgba(5, 8, 24, 0.8);
-  border: 1px solid var(--bd);
-  border-radius: 999px;
-  padding: 10px 18px;
-  min-width: 240px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 11px 16px;
+  transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.search-box::placeholder {
+  color: #9ba5d8;
+}
+
+.search-box::-webkit-search-cancel-button {
+  display: none;
 }
 
 .search-box:focus {
   outline: none;
-  border-color: var(--a1);
-  box-shadow: 0 0 0 3px rgba(255, 200, 61, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 200, 61, 0.6);
+  box-shadow: 0 0 0 3px rgba(255, 200, 61, 0.16);
+}
+
+.search-clear-btn {
+  flex: none;
+  font: 700 0.76rem "Space Grotesk", "Noto Sans Ethiopic", sans-serif;
+  color: #ffb3bd;
+  background: rgba(255, 90, 110, 0.14);
+  border: 1px solid rgba(255, 90, 110, 0.32);
+  border-radius: 999px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.search-clear-btn:hover {
+  transform: scale(1.04);
+  background: rgba(255, 90, 110, 0.25);
+}
+
+.search-count-badge {
+  flex: none;
+  font: 800 0.72rem "Space Grotesk", "Noto Sans Ethiopic", sans-serif;
+  color: var(--cy);
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.26);
+  border-radius: 999px;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+.search-hints {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.search-hints-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #9aa4d6;
+}
+
+.search-hint-btn {
+  font: 700 0.72rem "Space Grotesk", "Noto Sans Ethiopic", sans-serif;
+  color: #dfe4ff;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 4px 11px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.search-hint-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 200, 61, 0.5);
+  color: var(--a1);
+}
+
+.search-hint-btn.active {
+  background: var(--gA);
+  color: #1c1200;
+  border-color: transparent;
+}
+
+@media (max-width: 640px) {
+  .search-input-row {
+    flex-wrap: wrap;
+  }
+  .search-count-badge {
+    display: none;
+  }
 }
 
 .vehicles-grid {
