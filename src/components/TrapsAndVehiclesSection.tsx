@@ -260,42 +260,61 @@ export const TrapsAndVehiclesSection: React.FC = () => {
         )}
 
         {sectionTab === 'traps' && (
-          <div className="traps-grid">
-            {POVERTY_TRAPS.map((item, idx) => (
-              <article
-                key={item.num}
-                className="trap-card tilt"
-                style={{ '--j': idx } as React.CSSProperties}
-                onPointerMove={handleCardMove}
-                onPointerLeave={handleCardLeave}
-              >
-                <span className="trap-wm" aria-hidden="true">
-                  {item.num}
-                </span>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-                  <span className="trap-num">{item.num}</span>
-                  <small
-                    style={{
-                      fontSize: '0.72rem',
-                      fontWeight: 800,
-                      color: '#ff8a99',
-                      letterSpacing: '0.1em',
-                    }}
-                  >
-                    ⚠️ POVERTY TRAP
-                  </small>
-                </div>
-                <p style={{ fontSize: '0.86rem', color: 'var(--tx)', fontWeight: 700, marginBottom: 10, lineHeight: 1.5 }}>
-                  {item.trap}
+          <div>
+            <div className="traps-grid">
+              {POVERTY_TRAPS.slice(0, 3).map((item, idx) => (
+                <article
+                  key={item.num}
+                  className="trap-card tilt"
+                  style={{ '--j': idx } as React.CSSProperties}
+                  onPointerMove={handleCardMove}
+                  onPointerLeave={handleCardLeave}
+                >
+                  <span className="trap-wm" aria-hidden="true">
+                    {item.num}
+                  </span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
+                    <span className="trap-num">{item.num}</span>
+                    <small
+                      style={{
+                        fontSize: '0.72rem',
+                        fontWeight: 800,
+                        color: '#ff8a99',
+                        letterSpacing: '0.1em',
+                      }}
+                    >
+                      ⚠️ POVERTY TRAP
+                    </small>
+                  </div>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--tx)', fontWeight: 700, marginBottom: 10, lineHeight: 1.5 }}>
+                    {item.trap}
+                  </p>
+                  <div className="antidote-box">
+                    <strong style={{ color: '#2ee6a8', display: 'block', fontSize: '0.73rem', marginBottom: 4 }}>
+                      🛡️ ሳይንሳዊ መዳኛ መፍትሔ (Antidote):
+                    </strong>
+                    {item.antidote}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {POVERTY_TRAPS.length > 3 && (
+              <div className="vehicle-lock-box">
+                <p className="vehicle-lock-note">
+                  🔒 በቅድመ-ዕይታ <b>3</b> የድህነት ወጥመዶች ብቻ ቀርበዋል። የተቀሩትን{' '}
+                  <b>{POVERTY_TRAPS.length - 3}</b> የድህነት ወጥመዶች ከሳይንሳዊ መዳኛዎቻቸው ጋር
+                  (ጠቅላላ <b>{POVERTY_TRAPS.length}</b>) ለመክፈት መጽሐፉን ይግዙ።
                 </p>
-                <div className="antidote-box">
-                  <strong style={{ color: '#2ee6a8', display: 'block', fontSize: '0.73rem', marginBottom: 4 }}>
-                    🛡️ ሳይንሳዊ መዳኛ መፍትሔ (Antidote):
-                  </strong>
-                  {item.antidote}
-                </div>
-              </article>
-            ))}
+                <CtaLink className="cta">
+                  ቀሪዎቹን {POVERTY_TRAPS.length - 3} ወጥመዶች (ሁሉንም {POVERTY_TRAPS.length}) ለማየት ይግዙ{' '}
+                  <em>
+                    {POVERTY_TRAPS.length - 3} ቀሪ · {SITE_CONFIG.priceAmount} {SITE_CONFIG.currency}
+                  </em>{' '}
+                  <span className="ar" aria-hidden="true">→</span>
+                </CtaLink>
+              </div>
+            )}
           </div>
         )}
       </div>
