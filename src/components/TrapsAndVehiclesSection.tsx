@@ -96,9 +96,7 @@ export const TrapsAndVehiclesSection: React.FC = () => {
     });
   }, [vehicleCat, searchQuery]);
 
-  const isCategoryOrSearch = vehicleCat !== 'all' || searchQuery.trim().length > 0;
-  const displayLimit = isCategoryOrSearch ? 3 : 9;
-  const displayedVehicles = filteredVehicles.slice(0, displayLimit);
+  const displayedVehicles = filteredVehicles.slice(0, 3);
   const lockedInCategory = Math.max(0, filteredVehicles.length - displayedVehicles.length);
   const totalLocked = Math.max(0, WEALTH_VEHICLES.length - displayedVehicles.length);
 
@@ -231,7 +229,7 @@ export const TrapsAndVehiclesSection: React.FC = () => {
                   <div className="vehicle-lock-box">
                     <p className="vehicle-lock-note">
                       🔒 በቅድመ-ዕይታ <b>{displayedVehicles.length}</b> የሀብት መንገዶች ብቻ ቀርበዋል።{' '}
-                      {lockedInCategory > 0 ? (
+                      {vehicleCat !== 'all' && lockedInCategory > 0 ? (
                         <>
                           በዚህ ዘርፍ ውስጥ ያሉትን ቀሪ <b>{lockedInCategory}</b> መንገዶችንና ሙሉ{' '}
                           <b>{WEALTH_VEHICLES.length}</b> የሀብት መንገዶችን ለመክፈት መጽሐፉን ይግዙ።
@@ -244,7 +242,7 @@ export const TrapsAndVehiclesSection: React.FC = () => {
                       )}
                     </p>
                     <CtaLink className="cta">
-                      {lockedInCategory > 0
+                      {vehicleCat !== 'all' && lockedInCategory > 0
                         ? `ቀሪዎቹን ${lockedInCategory} (እና ሁሉንም ${WEALTH_VEHICLES.length}) ለማየት ይግዙ`
                         : `ሁሉንም ${WEALTH_VEHICLES.length} የሀብት መንገዶችን ለማየት ይግዙ`}{' '}
                       <em>
