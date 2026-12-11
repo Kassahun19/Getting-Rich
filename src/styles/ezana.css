@@ -3228,6 +3228,34 @@ h1 {
   border-color: var(--vs, rgba(255, 200, 61, 0.35));
 }
 
+.vehicle-lock-box {
+  margin-top: 26px;
+  padding: 20px 22px;
+  border-radius: 22px;
+  border: 1px dashed rgba(255, 200, 61, 0.45);
+  background:
+    radial-gradient(360px circle at 50% 0%, rgba(255, 200, 61, 0.12), transparent 70%),
+    linear-gradient(160deg, rgba(16, 21, 56, 0.9), rgba(7, 10, 29, 0.94));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.vehicle-lock-note {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #e7ebff;
+  max-width: 680px;
+  line-height: 1.55;
+}
+
+.vehicle-lock-note b {
+  color: var(--a1);
+}
+
 /* Trackers Grid */
 .trkhead {
   display: flex;

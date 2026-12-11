@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { SITE_CONFIG } from '../config/siteConfig';
 import {
   POVERTY_TRAPS,
   WEALTH_VEHICLES,
@@ -95,7 +96,11 @@ export const TrapsAndVehiclesSection: React.FC = () => {
     });
   }, [vehicleCat, searchQuery]);
 
-  const displayedVehicles = filteredVehicles.slice(0, 9);
+  const isCategoryOrSearch = vehicleCat !== 'all' || searchQuery.trim().length > 0;
+  const displayLimit = isCategoryOrSearch ? 3 : 9;
+  const displayedVehicles = filteredVehicles.slice(0, displayLimit);
+  const lockedInCategory = Math.max(0, filteredVehicles.length - displayedVehicles.length);
+  const totalLocked = Math.max(0, WEALTH_VEHICLES.length - displayedVehicles.length);
 
   return (
     <section id="vehicles">
@@ -222,12 +227,30 @@ export const TrapsAndVehiclesSection: React.FC = () => {
                   })}
                 </div>
 
-                {filteredVehicles.length > 9 && (
-                  <div style={{ marginTop: 28, textAlign: 'center' }}>
+                {totalLocked > 0 && (
+                  <div className="vehicle-lock-box">
+                    <p className="vehicle-lock-note">
+                      🔒 በቅድመ-ዕይታ <b>{displayedVehicles.length}</b> የሀብት መንገዶች ብቻ ቀርበዋል።{' '}
+                      {lockedInCategory > 0 ? (
+                        <>
+                          በዚህ ዘርፍ ውስጥ ያሉትን ቀሪ <b>{lockedInCategory}</b> መንገዶችንና ሙሉ{' '}
+                          <b>{WEALTH_VEHICLES.length}</b> የሀብት መንገዶችን ለመክፈት መጽሐፉን ይግዙ።
+                        </>
+                      ) : (
+                        <>
+                          የተቀሩትን <b>{totalLocked}</b> የሀብት መንገዶችን (ጠቅላላ{' '}
+                          <b>{WEALTH_VEHICLES.length}</b>) ለማግኘት መጽሐፉን ይግዙ።
+                        </>
+                      )}
+                    </p>
                     <CtaLink className="cta">
-                      ሁሉንም {WEALTH_VEHICLES.length} የሀብት መንገዶችን አሳይ{' '}
-                      <em>{WEALTH_VEHICLES.length - 9} ተጨማሪ</em>{' '}
-                      <span className="ar" aria-hidden="true">▼</span>
+                      {lockedInCategory > 0
+                        ? `ቀሪዎቹን ${lockedInCategory} (እና ሁሉንም ${WEALTH_VEHICLES.length}) ለማየት ይግዙ`
+                        : `ሁሉንም ${WEALTH_VEHICLES.length} የሀብት መንገዶችን ለማየት ይግዙ`}{' '}
+                      <em>
+                        {totalLocked} ቀሪ · {SITE_CONFIG.priceAmount} {SITE_CONFIG.currency}
+                      </em>{' '}
+                      <span className="ar" aria-hidden="true">→</span>
                     </CtaLink>
                   </div>
                 )}
